@@ -1,6 +1,6 @@
 # CCD Livestreams
 
-A WordPress plugin for a church livestreams page. Each service stream is an entry (date, time, title and YouTube link). The page shows the streams from the last two weeks as a grid of Kadence Blocks, two per row, each with its YouTube thumbnail and a linked caption such as **22.11.26 – 11:15 Morning Service**.
+A WordPress plugin for a church livestreams page. Each service stream is an entry (date, time, title and YouTube link). The page shows two weeks of streams, including the coming Sunday's from the Friday before, as a grid of Kadence Blocks, two per row, each with its YouTube thumbnail and a linked caption such as **22.11.26 – 11:15 Morning Service**.
 
 New streams are suggested from your YouTube playlists, so the weekly update is usually: open the page, check the details, click **Add selected**.
 
@@ -26,13 +26,13 @@ Any video link that includes `&list=` works too.
 
 Go to **Livestreams** in the admin menu. **Add streams** is one table:
 
-- Each stream in your playlists that hasn't been added yet, dated from two weeks ago up to the coming Sunday, appears as a ticked row. The date and time are read from the YouTube title (e.g. "22 Nov 11.15am"), and the title is the playlist's default title. Change anything that's wrong, and untick anything you don't want.
+- Each stream in your playlists that hasn't been added yet, dated from the first day the page shows (about two weeks ago) up to the coming Sunday, appears as a ticked row. The date and time are read from the YouTube title (e.g. "22 Nov 11.15am"), and the title is the playlist's default title. Change anything that's wrong, and untick anything you don't want.
 - The last row is blank, for adding a stream by hand: fill it in and it ticks itself. **+ Add another row** adds more.
 - Click **Add selected**.
 
 Rows that can't be saved stay in the table with the reason, e.g. a missing time or a video that's already been added. **Check playlists again** fetches the playlists afresh (they are otherwise cached for 15 minutes).
 
-Streams scheduled for the coming Sunday can be added in advance: an entry only appears on the page from the start of its date.
+Streams scheduled for the coming Sunday can be added in advance: they appear on the page from the start of the Friday before.
 
 Below the table, **Recent entries** lists the 10 newest entries. Entries currently shown on the site are marked *On the page*. **Edit** opens the entry, where you can also choose a different image from the Media Library instead of the YouTube thumbnail. **Delete** moves an entry to the Trash, with an **Undo** link. **View all entries** opens the full list.
 
@@ -44,11 +44,11 @@ In the block editor, add the **Livestreams grid** block where the streams should
 
 You can also use the shortcode `[ccd_livestreams]`.
 
-- The page shows entries dated from 13 days ago to today, in the site's timezone. A day's streams appear from the start of that day.
+- From Sunday to Thursday the page shows entries dated from 13 days ago to today, in the site's timezone. On Friday and Saturday it shows the 14 days ending on the coming Sunday, so the coming Sunday's streams (and any Saturday ones) appear from the start of Friday and the oldest Sunday drops off. Either way it covers two Sundays. Other days' streams appear from the start of that day.
 - Newest date first; on the same day, earliest time first. Each date starts a new row, with up to two streams per row, so a Sunday with only one service has a row of its own with the stream in the left half. The columns stack on phones.
 - The image is the YouTube thumbnail (`maxresdefault` when YouTube has one, otherwise `hqdefault`, cropped to 16:9), or the entry's own image if one was chosen. The image and caption link to `https://www.youtube.com/live/<id>` in a new tab. The image's alt text is the caption.
 - The caption is `d.m.y – g:i <title>`, with the time in 12-hour form without am/pm, e.g. **22.11.26 – 6:15 Evening Service**.
-- When nothing is in the last two weeks, the message from **Settings > When there are no recent livestreams** is shown instead.
+- When there are no streams in that window, the message from **Settings > When there are no recent livestreams** is shown instead.
 
 ## How the suggestions work
 

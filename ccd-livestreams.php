@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       CCD Livestreams
  * Plugin URI:        https://github.com/jclavey/ccd-wp-livestreams
- * Description:       Manage the recent service livestreams from one admin page, with suggestions from YouTube playlists, and show the last two weeks as a Kadence grid.
- * Version:           1.0.0
+ * Description:       Manage the recent service livestreams from one admin page, with suggestions from YouTube playlists, and show two weeks of them as a Kadence grid.
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  kadence-blocks
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CCD_LS_VERSION', '1.0.0' );
+define( 'CCD_LS_VERSION', '1.1.0' );
 define( 'CCD_LS_FILE', __FILE__ );
 define( 'CCD_LS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CCD_LS_URL', plugin_dir_url( __FILE__ ) );

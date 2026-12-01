@@ -3,7 +3,7 @@
  * Suggested entries, from the playlists in Settings.
  *
  * A suggestion is a playlist video that hasn't been added yet, dated from
- * 13 days ago (the start of the page's window) up to the upcoming Sunday.
+ * the start of the page's window up to the upcoming Sunday.
  * The date and time are read from the video title; the title comes from
  * the playlist's default title.
  *

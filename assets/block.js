@@ -21,7 +21,7 @@
 					{
 						icon: 'video-alt3',
 						label: __( 'Livestreams grid', 'ccd-livestreams' ),
-						instructions: __( 'Shows the livestreams dated in the last two weeks, newest first, two per row. The streams appear on the published page.', 'ccd-livestreams' ),
+						instructions: __( 'Shows two weeks of livestreams, including the coming Sunday’s from the Friday before, newest first, two per row. The streams appear on the published page.', 'ccd-livestreams' ),
 					},
 					el(
 						Button,

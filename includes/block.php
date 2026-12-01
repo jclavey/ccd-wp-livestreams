@@ -2,7 +2,7 @@
 /**
  * The "Livestreams grid" block and the [ccd_livestreams] shortcode.
  *
- * Both render the entries from the last two weeks. The block has no options
+ * Both render the entries in the page's two-week window. The block has no options
  * of its own.
  *
  * @package CCD_Livestreams

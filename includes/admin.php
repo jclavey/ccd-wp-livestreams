@@ -409,7 +409,7 @@ function ccd_ls_render_add_table() {
 			<button type="button" class="button ccd-ls-add-row"><?php esc_html_e( '+ Add another row', 'ccd-livestreams' ); ?></button>
 		</p>
 		<p class="description">
-			<?php esc_html_e( 'The page shows streams dated in the last two weeks, from the start of each day. The caption is the date, the time and the title, e.g. “22.11.26 – 11:15 Morning Service”.', 'ccd-livestreams' ); ?>
+			<?php esc_html_e( 'The page shows two weeks of streams. A Sunday’s streams appear from the Friday before, and other days’ streams on the day (Saturday’s also from the Friday). The caption is the date, the time and the title, e.g. “22.11.26 – 11:15 Morning Service”.', 'ccd-livestreams' ); ?>
 		</p>
 	</form>
 	<?php

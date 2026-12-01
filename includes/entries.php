@@ -11,7 +11,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * How many days back the page shows: today and the 13 days before it.
+ * How many days back the page shows, counted from the last day it shows.
+ * With that day, the window is 14 days, so it always holds two Sundays.
  */
 const CCD_LS_WINDOW_DAYS = 13;
 
@@ -117,14 +118,27 @@ function ccd_ls_upcoming_sunday( $today = '' ) {
 }
 
 /**
- * The first date the page shows: 13 days before today.
+ * The last date the page shows: the coming Sunday on a Friday or Saturday,
+ * otherwise today.
+ *
+ * @param string $today Today, Y-m-d. Defaults to the real today.
+ * @return string Y-m-d.
+ */
+function ccd_ls_window_end( $today = '' ) {
+	$today = $today ? $today : ccd_ls_today();
+	$dt    = DateTimeImmutable::createFromFormat( '!Y-m-d', $today, wp_timezone() );
+	return (int) $dt->format( 'w' ) >= 5 ? ccd_ls_upcoming_sunday( $today ) : $today;
+}
+
+/**
+ * The first date the page shows: 13 days before the last. So when the coming
+ * Sunday appears on a Friday, the oldest of the two Sundays drops off.
  *
  * @param string $today Today, Y-m-d. Defaults to the real today.
  * @return string Y-m-d.
  */
 function ccd_ls_window_start( $today = '' ) {
-	$today = $today ? $today : ccd_ls_today();
-	$dt    = DateTimeImmutable::createFromFormat( '!Y-m-d', $today, wp_timezone() );
+	$dt = DateTimeImmutable::createFromFormat( '!Y-m-d', ccd_ls_window_end( $today ), wp_timezone() );
 	return $dt->modify( '-' . CCD_LS_WINDOW_DAYS . ' days' )->format( 'Y-m-d' );
 }
 
@@ -342,14 +356,14 @@ function ccd_ls_get_entries_between( $from, $to ) {
 }
 
 /**
- * The entries the page shows today: dated from 13 days ago to today.
+ * The entries the page shows today: those dated within its window.
  *
  * @param string $today Today, Y-m-d. Defaults to the real today.
  * @return array[] See ccd_ls_entry_data().
  */
 function ccd_ls_get_shown_entries( $today = '' ) {
 	$today = $today ? $today : ccd_ls_today();
-	return ccd_ls_get_entries_between( ccd_ls_window_start( $today ), $today );
+	return ccd_ls_get_entries_between( ccd_ls_window_start( $today ), ccd_ls_window_end( $today ) );
 }
 
 /**

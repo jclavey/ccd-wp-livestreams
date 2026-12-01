@@ -161,6 +161,22 @@ ccd_ls_test(
 
 // --- Window ---------------------------------------------------------------
 ccd_ls_test( 'window starts 13 days back', '2026-11-09' === ccd_ls_window_start( '2026-11-22' ) );
+foreach ( array(
+	// Today, first date shown, last date shown.
+	array( '2026-11-22', '2026-11-09', '2026-11-22' ), // Sunday.
+	array( '2026-11-23', '2026-11-10', '2026-11-23' ), // Monday.
+	array( '2026-11-24', '2026-11-11', '2026-11-24' ), // Tuesday.
+	array( '2026-11-25', '2026-11-12', '2026-11-25' ), // Wednesday.
+	array( '2026-11-26', '2026-11-13', '2026-11-26' ), // Thursday.
+	array( '2026-11-27', '2026-11-16', '2026-11-29' ), // Friday.
+	array( '2026-11-28', '2026-11-16', '2026-11-29' ), // Saturday.
+	array( '2026-11-29', '2026-11-16', '2026-11-29' ), // Sunday.
+	array( '2027-01-01', '2026-12-21', '2027-01-03' ), // Friday, over a year end.
+	array( '2026-03-27', '2026-03-16', '2026-03-29' ), // Friday before the UK clocks change.
+) as $ccd_ls_w ) {
+	$ccd_ls_got = array( ccd_ls_window_start( $ccd_ls_w[0] ), ccd_ls_window_end( $ccd_ls_w[0] ) );
+	ccd_ls_test( sprintf( 'on %s the window is %s to %s', ...$ccd_ls_w ), array( $ccd_ls_w[1], $ccd_ls_w[2] ) === $ccd_ls_got, $ccd_ls_got );
+}
 ccd_ls_test( 'upcoming Sunday from a Monday', '2026-11-29' === ccd_ls_upcoming_sunday( '2026-11-23' ) );
 ccd_ls_test( 'upcoming Sunday on a Sunday is today', '2026-11-22' === ccd_ls_upcoming_sunday( '2026-11-22' ) );
 
@@ -287,8 +303,12 @@ ccd_ls_save_entry( $ccd_ls_base, $ccd_ls_ids['m18'] );
 $ccd_ls_shown = wp_list_pluck( ccd_ls_get_shown_entries( '2099-01-18' ), 'id' );
 $ccd_ls_want  = array( $ccd_ls_ids['m18'], $ccd_ls_ids['e18'], $ccd_ls_ids['w14'], $ccd_ls_ids['m11'], $ccd_ls_ids['e11'] );
 ccd_ls_test( 'shown on Sunday 18 Jan: 18th, 14th, 11th in order; not the 4th or the 25th', $ccd_ls_want === $ccd_ls_shown, $ccd_ls_shown );
-$ccd_ls_shown = wp_list_pluck( ccd_ls_get_shown_entries( '2099-01-17' ), 'id' );
-ccd_ls_test( 'on Saturday 17 Jan the 4th still shows and the 18th does not', in_array( $ccd_ls_ids['m04'], $ccd_ls_shown, true ) && ! in_array( $ccd_ls_ids['m18'], $ccd_ls_shown, true ) );
+$ccd_ls_shown = wp_list_pluck( ccd_ls_get_shown_entries( '2099-01-15' ), 'id' );
+ccd_ls_test( 'on Thursday 15 Jan the 14th, 11th and 4th show, and not the 18th', array( $ccd_ls_ids['w14'], $ccd_ls_ids['m11'], $ccd_ls_ids['e11'], $ccd_ls_ids['m04'] ) === $ccd_ls_shown, $ccd_ls_shown );
+foreach ( array( 'Friday 16' => '2099-01-16', 'Saturday 17' => '2099-01-17' ) as $ccd_ls_day => $ccd_ls_date ) {
+	$ccd_ls_shown = wp_list_pluck( ccd_ls_get_shown_entries( $ccd_ls_date ), 'id' );
+	ccd_ls_test( 'on ' . $ccd_ls_day . ' Jan the 18th shows already, and the 4th has gone', $ccd_ls_want === $ccd_ls_shown, $ccd_ls_shown );
+}
 
 // --- Suggestions ------------------------------------------------------------
 update_option(

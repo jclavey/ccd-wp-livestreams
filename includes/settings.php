@@ -115,7 +115,7 @@ function ccd_ls_register_settings() {
 			printf(
 				'<input type="text" class="large-text" name="ccd_ls_settings[empty_message]" id="ccd-ls-empty-message" value="%1$s"><p class="description">%2$s</p>',
 				esc_attr( ccd_ls_settings()['empty_message'] ),
-				esc_html__( 'Shown in place of the grid when nothing is dated in the last two weeks. Leave blank to show nothing.', 'ccd-livestreams' )
+				esc_html__( 'Shown in place of the grid when there are no streams to show from the last two weeks or the coming Sunday. Leave blank to show nothing.', 'ccd-livestreams' )
 			);
 		},
 		'ccd_ls',
